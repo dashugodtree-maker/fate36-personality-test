@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三十六天罡人格测验 | 揭示你的灵魂本相</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&display=swap');
+
+        *{margin:0;padding:0;box-sizing:border-box}
+
+        :root{
+            --c1:#722f37;--c1-l:#c45a65;
+            --c2:#e91e63;--c2-l:#f48fb1;
+            --c3:#6d4c41;--c3-l:#bcaaa4;
+            --c4:#4e342e;--c4-l:#a1887f;
+            --c5:#1565c0;--c5-l:#64b5f6;
+            --c6:#2e7d32;--c6-l:#81c784;
+            --c7:#9c27b0;--c7-l:#ce93d8;
+            --c8:#e65100;--c8-l:#ff8a65;
+            --c9:#00838f;--c9-l:#4dd0e1;
+            --c10:#4527a0;--c10-l:#b39ddb;
+            --c11:#bf360c;--c11-l:#ffab91;
+            --c12:#37474f;--c12-l:#90a4ae;
+            --c13:#f9a825;--c13-l:#fff176;
+            --c14:#c62828;--c14-l:#ef9a9a;
+            --c15:#ad1457;--c15-l:#f06292;
+            --c16:#ff6f00;--c16-l:#ffe082;
+            --c17:#2e7d32;--c17-l:#a5d6a7;
+            --c18:#aa00ff;--c18-l:#ea80fc;
+            --c19:#00695c;--c19-l:#80cbc4;
+            --c20:#d50000;--c20-l:#ef5350;
+            --c21:#1a237e;--c21-l:#8c9eff;
+            --c22:#004d40;--c22-l:#64ffda;
+            --c23:#311b92;--c23-l:#b388ff;
+            --c24:#880e4f;--c24-l:#f48fb1;
+            --c25:#ffb300;--c25-l:#ffd54f;
+            --c26:#c2185b;--c26-l:#f48fb1;
+            --c27:#0277bd;--c27-l:#4fc3f7;
+            --c28:#558b2f;--c28-l:#aed581;
+            --c29:#4a148c;--c29-l:#ce93d8;
+            --c30:#e65100;--c30-l:#ffab91;
+            --c31:#1b5e20;--c31-l:#69f0ae;
+            --c32:#bf360c;--c32-l:#cc8e35;
+            --c33:#0d47a1;--c33-l:#82b1ff;
+            --c34:#33691e;--c34-l:#b2dfdb;
+            --c35:#6a1b9a;--c35-l:#ce93d8;
+            --c36:#263238;--c36-l:#b0bec5;
+
+            --gold:#d4a853;
+            --bg-deep:#07070c;
+            --bg-main:#0d0d15;
+            --bg-card:#14141f;
+            --text-p:#e0e0ec;
+            --text-s:#777798;
+            --border: #222235;
+        }
+
+        body{
+            font-family:'Noto Serif SC','Source Han Serif SC',serif;
+            background:var(--bg-deep);color:var(--text-p);
+            min-height:100vh;line-height:1.75;overflow-x:hidden;
+        }
+        body::before{
+            content:"";position:fixed;inset:0;
+            background:
+                radial-gradient(ellipse at 15% 10%,rgba(114,47,55,.07)0%,transparent 50%),
+                radial-gradient(ellipse at 85% 90%,rgba(69,39,160,.05)0%,transparent 50%),
+                radial-gradient(ellipse at 50% 50%,rgba(21,101,192,.03)0%,transparent 60%);
+            pointer-events:none;z-index:0;
+        }
+
+        .wrap{max-width:860px;margin:0 auto;padding:20px;position:relative;z-index:1;}
+
+        /* header */
+        .hd{text-align:center;padding:60px 16px 44px}
+        .hd-badge{display:inline-block;padding:7px 22px;border:1px solid var(--gold);
+            border-radius:30px;font-size:.72rem;color:var(--gold);letter-spacing:4px;
+            margin-bottom:22px;background:rgba(212,168,83,.1)}
+        .hd h1{font-size:2.4rem;font-weight:900;letter-spacing:.18em;color:var(--text-p);
+            margin-bottom:14px;text-shadow:0 0 50px rgba(212,168,83,.12)}
+        .hd h1 span{color:var(--gold)}
+        .hd p{font-size:.95rem;color:var(--text-s);max-width:440px;margin:0 auto;font-style:italic}
+
+        /* start screen */
+        .start-view{text-align:center;padding:10px 0 50px}
+        .scroll-box{background:linear-gradient(180deg,var(--bg-card),rgba(20,20,31,.6));
+            border:1px solid var(--border);border-radius:4px 4px 24px 24px;
+            padding:42px 28px 32px;margin-bottom:36px;position:relative}
+        .scroll-box::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+            width:55%;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+        .grid-title{font-size:1.15rem;color:var(--gold);margin-bottom:22px;letter-spacing:.1em}
+        .soul-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:600px;margin:0 auto}
+
+        .soul-card{background:var(--bg-deep);border:1px solid var(--border);
+            border-radius:12px;padding:14px 12px;text-align:left;cursor:pointer;
+            transition:all .3s ease;position:relative;overflow:hidden}
+        .soul-card::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2.5px;opacity:.65;transition:opacity .25s}
+        .soul-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+        .soul-card:hover::after{opacity:1}
+        .soul-card .sc-emo{font-size:1.5rem;display:block;margin-bottom:4px}
+        .soul-card .sc-name{font-size:.92rem;font-weight:700;letter-spacing:.04em}
+        .soul-card .sc-sub{font-size:.7rem;color:var(--text-s)}
+
+        /* buttons */
+        .btn-go{display:inline-block;padding:16px 50px;font-family:inherit;font-size:1rem;
+            font-weight:700;letter-spacing:.15em;border:1px solid var(--gold);border-radius:50px;
+            background:linear-gradient(135deg,rgba(212,168,83,.12),rgba(212,168,83,.04));
+            color:var(--gold);cursor:pointer;transition:all .4s ease}
+        .btn-go:hover{background:linear-gradient(135deg,rgba(212,168,83,.2),rgba(212,168,83,.08));
+            box-shadow:0 0 35px rgba(212,168,83,.18);transform:translateY(-2px)}
+        .btn-go::before{content:"⚜ ";margin-right:4px}
+
+        .btn-nav{display:inline-block;padding:11px 26px;font-family:inherit;font-size:.88rem;
+            border:1px solid var(--border);border-radius:10px;background:transparent;
+            color:var(--text-s);cursor:pointer;transition:all .25s}
+        .btn-nav:hover{border-color:var(--text-s);color:var(--text-p);background:rgba(255,255,255,.02)}
+        .btn-nav:disabled{opacity:.25;cursor:not-allowed}
+
+        /* progress */
+        .prog-bar{position:fixed;top:0;left:0;right:0;height:4px;background:var(--bg-card);z-index:200}
+        .prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--c1),var(--gold),var(--c10),var(--c2));transition:width .45s ease;
+            background-size:300% 100%;animation:progShine 3s linear infinite}
+        @keyframes progShine{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+        .prog-info{display:flex;justify-content:space-between;align-items:center;padding:18px 4px 26px;font-size:.84rem;color:var(--text-s)}
+        .prog-info .step-n{color:var(--gold);font-weight:700}
+
+        /* ========== 题目面板（大幅重做）========== */
+        .q-panel{background:linear-gradient(160deg,var(--bg-card),rgba(20,20,31,.75));
+            border:1px solid var(--border);border-radius:20px;padding:38px 34px 34px;
+            animation:fadeUp .5s ease;position:relative;overflow:hidden}
+        .q-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;
+            background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.4}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+        .q-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 18px;
+            background:rgba(212,168,83,.1);border:1px solid rgba(212,168,83,.2);
+            border-radius:20px;font-size:.76rem;color:var(--gold);letter-spacing:.07em;margin-bottom:20px}
+        .q-text{font-size:1.28rem;font-weight:700;line-height:1.65;margin-bottom:30px;
+            position:relative;padding-left:20px}
+        .q-text::before{content:""";color:var(--gold);font-size:1.6em;line-height:0;
+            position:absolute;left:-4px;top:4px}
+
+        /* ===== 选项 2×2 网格布局 ===== */
+        .opts-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:14px;
+        }
+
+        .opt-card{
+            position:relative;
+            display:flex;
+            align-items:flex-start;
+            gap:14px;
+            padding:22px 20px;
+            background:linear-gradient(145deg,var(--bg-deep),rgba(7,7,12,.9));
+            border:1.5px solid var(--border);
+            border-radius:16px;
+            cursor:pointer;
+            transition:all .35s cubic-bezier(.25,.46,.45,.94);
+            text-align:left;
+            font-family:inherit;
+            color:var(--text-p);
+            font-size:.96rem;
+            line-height:1.55;
+            overflow:hidden;
+        }
+        .opt-card::before{
+            content:"";
+            position:absolute;
+            inset:0;
+            border-radius:15px;
+            background:radial-gradient(circle at 50% 0%,rgba(212,168,83,.06),transparent 70%);
+            opacity:0;
+            transition:opacity .35s;
+        }
+
+        .opt-card:hover{
+            border-color:rgba(212,168,83,.3);
+            transform:translateY(-3px) scale(1.01);
+            box-shadow:0 8px 28px rgba(0,0,0,.3),0 0 0 1px rgba(212,168,83,.1);
+        }
+        .opt-card:hover::before{opacity:1}
+
+        /* ===== 选中状态（强化反馈）===== */
+        .opt-card.selected{
+            border-color:var(--gold);
+            background:linear-gradient(145deg,rgba(212,168,83,.1),rgba(212,168,83,.03));
+            box-shadow:
+                0 0 0 1px rgba(212,168,83,.3),
+                0 8px 32px rgba(212,168,83,.12),
+                inset 0 1px 0 rgba(255,255,255,.05);
+            transform:scale(1.02);
+        }
+        .opt-card.selected::before{opacity:1}
+        
+        /* 选中时显示 ✓ 勾选标记 */
+        .opt-card .check-mark{
+            position:absolute;
+            top:12px;
+            right:12px;
+            width:26px;
+            height:26px;
+            border-radius:50%;
+            background:var(--gold);
+            color:var(--bg-deep);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:.85rem;
+            font-weight:900;
+            opacity:0;
+            transform:scale(.3) rotate(-45deg);
+            transition:all .35s cubic-bezier(.68,-.55,.265,1.55);
+            box-shadow:0 2px 8px rgba(212,168,83,.4);
+        }
+        .opt-card.selected .check-mark{
+            opacity:1;
+            transform:scale(1) rotate(0deg);
+        }
+
+        .opt-rune{
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            width:34px;
+            height:34px;
+            min-width:34px;
+            border-radius:10px;
+            border:2px solid var(--border);
+            font-size:.85rem;
+            font-weight:800;
+            color:var(--text-s);
+            background:rgba(255,255,255,.02);
+            transition:all .3s cubic-bezier(.68,-.55,.265,1.55);
+            margin-top:1px;
+            position:relative;
+            z-index:2;
+        }
+        .opt-card.selected .opt-rune{
+            border-color:var(--gold);
+            background:var(--gold);
+            color:var(--bg-deep);
+            box-shadow:0 2px 10px rgba(212,168,83,.35);
+            transform:scale(1.08) rotate(-3deg);
+        }
+
+        .opt-text{
+            flex:1;
+            position:relative;
+            z-index:2;
+            padding-top:3px;
+        }
+
+        /* 选中时的文字颜色微调 */
+        .opt-card.selected .opt-text{
+            color:var(--text-p);
+        }
+
+        /* 选中后底部发光条 */
+        .opt-card .glow-bar{
+            position:absolute;
+            bottom:0;
+            left:10%;
+            right:10%;
+            height:2px;
+            background:var(--gold);
+            border-radius:1px;
+            opacity:0;
+            transition:all .4s ease;
+            box-shadow:0 0 8px rgba(212,168,83,.5);
+        }
+        .opt-card.selected .glow-bar{
+            opacity:1;
+            left:5%;
+            right:5%;
+        }
+
+        /* 选中确认提示文字 */
+        .select-toast{
+            text-align:center;
+            margin-top:14px;
+            font-size:.84rem;
+            color:var(--gold);
+            opacity:0;
+            transform:translateY(-8px);
+            transition:all .35s ease;
+            letter-spacing:.05em;
+        }
+        .select-toast.show{
+            opacity:1;
+            transform:translateY(0);
+        }
+
+        .nav-row{display:flex;justify-content:space-between;gap:14px;margin-top:24px;padding-top:18px;border-top:1px solid var(--border)}
+
+        /* result */
+        .result-view{text-align:center;padding:10px 0 50px;animation:fadeUp .7s ease}
+        .res-scroll{background:linear-gradient(170deg,var(--bg-card),rgba(20,20,31,.65));
+            border:1px solid var(--border);border-radius:4px 4px 26px 26px;
+            padding:46px 32px 38px;position:relative;overflow:hidden}
+        .res-scroll::before{content:"";position:absolute;top:0;left:0;right:0;height:4px}
+
+        .res-icon{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;
+            justify-content:center;font-size:3.4rem;margin:0 auto 22px;position:relative}
+        .res-icon::after{content:"";position:absolute;inset:-5px;border-radius:50%;
+            border:2px dashed rgba(255,255,255,.12);animation:spinSlow 28s linear infinite}
+        @keyframes spinSlow{to{transform:rotate(360deg)}}
+
+        .res-label{font-size:.8rem;color:var(--gold);letter-spacing:.18em;margin-bottom:6px}
+        .res-title{font-size:2.1rem;font-weight:900;margin-bottom:5px;letter-spacing:.1em}
+        .res-sub{font-size:.98rem;color:var(--text-s);font-style:italic;margin-bottom:22px}
+
+        .res-quote{font-size:1rem;color:var(--gold);font-style:italic;padding:18px 24px;
+            background:rgba(212,168,83,.08);border-left:3px solid var(--gold);
+            border-radius:0 12px 12px 0;text-align:left;margin-bottom:24px;line-height:1.7}
+
+        .tag-cloud{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:24px}
+        .tag-pill{padding:7px 18px;background:var(--bg-deep);border-radius:18px;font-size:.82rem;
+            color:var(--text-s);border:1px solid var(--border)}
+
+        .desc-box{text-align:left;background:var(--bg-deep);border-radius:14px;padding:24px;
+            margin-bottom:18px;line-height:1.82;color:var(--text-s)}
+        .desc-box strong{color:var(--gold);display:block;font-size:.95rem;margin-bottom:10px}
+
+        .info-block{text-align:left;background:var(--bg-deep);border-radius:14px;padding:20px 22px;margin-top:14px}
+        .info-block h4{font-size:.92rem;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+        .info-block ul{list:none;color:var(--text-s)}
+        .info-block li{padding:6px 0;padding-left:20px;position:relative;font-size:.88rem;line-height:1.55}
+        .ib-bless h4{color:var(--c8-l)}.ib-bless li::before{content:"✦";position:absolute;left:0;color:var(--gold)}
+        .ib-curse h4{color:var(--c2-l)}.ib-curse li::before{content:"◇";position:absolute;left:0;color:var(--text-s)}
+        .ib-dest h4{color:var(--c6-l)}.ib-dest li::before{content:"→";position:absolute;left:0;color:var(--c6-l)}
+
+        /* ===== 多维分析区（扩展）===== */
+        .multi-analysis{margin-top:32px;padding-top:26px;border-top:1px solid var(--border)}
+        .ma-section{margin-bottom:28px;text-align:left}
+        .ma-section h3{color:var(--gold);font-size:.92rem;margin-bottom:16px;letter-spacing:.08em;
+            display:flex;align-items:center;gap:8px}
+        .ma-section h3::after{content:"";flex:1;height:1px;background:var(--border);margin-left:12px}
+
+        /* 三大核心维度 */
+        .core-dims{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:12px;
+            margin-bottom:24px;
+        }
+        .dim-card{
+            background:var(--bg-deep);
+            border:1px solid var(--border);
+            border-radius:14px;
+            padding:18px 16px;
+            text-align:center;
+            position:relative;
+            overflow:hidden;
+        }
+        .dim-card::after{
+            content:"";
+            position:absolute;
+            bottom:0;left:0;right:0;
+            height:3px;
+            border-radius:0 0 14px 14px;
+        }
+        .dim-card.dim-a::after{background:linear-gradient(90deg,var(--c5),var(--c5-l))}
+        .dim-card.dim-b::after{background:linear-gradient(90deg,var(--c2),var(--c2-l))}
+        .dim-card.dim-c::after{background:linear-gradient(90deg,var(--c6),var(--c6-l))}
+        
+        .dim-label{font-size:.75rem;color:var(--text-s);letter-spacing:.1em;margin-bottom:6px}
+        .dim-value{font-size:1.15rem;font-weight:900;margin-bottom:4px}
+        .dim-desc{font-size:.78rem;color:var(--text-s);line-height:1.4}
+
+        /* TOP 3 排行 */
+        .top-ranks{display:flex;flex-direction:column;gap:10px}
+        .rank-item{
+            display:flex;
+            align-items:center;
+            gap:14px;
+            padding:14px 18px;
+            background:var(--bg-deep);
+            border:1px solid var(--border);
+            border-radius:12px;
+            transition:all .25s;
+        }
+        .rank-item:hover{border-color:rgba(255,255,255,.1)}
+        .rank-num{
+            width:28px;height:28px;border-radius:8px;
+            display:flex;align-items:center;justify-content:center;
+            font-size:.82rem;font-weight:800;
+            background:var(--border);color:var(--text-s);
+            flex-shrink:0;
+        }
+        .rank-item:nth-child(1) .rank-num{background:linear-gradient(135deg,#ffd700,#f9a825);color:var(--bg-deep)}
+        .rank-item:nth-child(2) .rank-num{background:linear-gradient(135deg,#c0c0c0,#9e9e9e);color:var(--bg-deep)}
+        .rank-item:nth-child(3) .rank-num{background:linear-gradient(135deg,#cd7f32,#a66a28);color:var(--bg-deep)}
+        .rank-emoji{font-size:1.6rem}
+        .rank-info{flex:1;text-align:left}
+        .rank-name{font-size:.95rem;font-weight:700}
+        .rank-en{font-size:.73rem;color:var(--text-s)}
+        .rank-pct{font-size:.88rem;font-weight:800;white-space:nowrap}
+
+        /* 灵魂光谱 */
+        .spectrum-bars{}
+        .spec-row{margin-bottom:11px}
+        .spec-head{display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:4px}
+        .spec-head .spec-n{color:var(--text-s)}.spec-head .spec-v{font-weight:700}
+        .spec-track{height:8px;background:var(--bg-deep);border-radius:4px;overflow:hidden}
+        .spec-fill{height:100%;border-radius:4px;width:0%;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+
+        /* 灵魂相性 */
+        .compat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+        .comp-card{
+            display:flex;align-items:center;gap:10px;
+            padding:14px 16px;background:var(--bg-deep);
+            border:1px solid var(--border);border-radius:12px;
+            transition:all .25s
+        }
+        .comp-card:hover{border-color:rgba(255,255,255,.1);transform:translateY(-1px)}
+        .comp-emo{font-size:1.4rem}.comp-name{font-size:.85rem;font-weight:600}
+        .comp-rel{font-size:.7rem;color:var(--text-s);margin-left:auto}
+
+        /* share */
+        .share-zone{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;
+            padding:26px;margin-top:30px;text-align:center}
+        .share-zone h3{color:var(--gold);font-size:.92rem;margin-bottom:16px;letter-spacing:.08em}
+        .share-btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+        .sh-btn{padding:10px 22px;border-radius:9px;border:1px solid var(--border);
+            background:var(--bg-deep);color:var(--text-s);font-family:inherit;font-size:.86rem;
+            cursor:pointer;transition:all .25s}.sh-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+        .hidden{display:none!important}
+        footer{text-align:center;padding:34px 16px;color:var(--text-s);font-size:.78rem;letter-spacing:.04em}
+        footer a{color:var(--gold);text-decoration:none}
+
+        @media(max-width:640px){
+            .hd h1{font-size:1.65rem;letter-spacing:.08em}
+            .wrap{padding:10px}.q-panel{padding:24px 18px 20px}
+            .q-text{font-size:1.08rem}.res-scroll{padding:28px 18px 24px}
+            .res-title{font-size:1.65rem}.soul-grid{grid-template-columns:repeat(2,1fr)}
+            .scroll-box{padding:28px 16px 22px}.nav-row{flex-direction:column-reverse}
+            .nav-row button{width:100%;text-align:center}
+            /* 移动端选项改为单列 */
+            .opts-grid{grid-template-columns:1fr;gap:10px}
+            /* 核心三维度改为单列 */
+            .core-dims{grid-template-columns:1fr}
+            /* 相性格子单列 */
+            .compat-grid{grid-template-columns:1fr}
+        }
+    </style>
+</head>
+<body>
+
+<div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+
+<div class="wrap">
+<header class="hd">
+    <div class="hd-badge">THIRTY-SIX SOULS</div>
+    <h1>三<span>十</span>六<span>天</span>罡<span>人</span>格</h1>
+    <p>三十六种灵魂原型潜伏于世间<br>你是哪一颗星在人间的投影？</p>
+</header>
+
+<section id="sv" class="start-view">
+<div class="scroll-box">
+<h2 class="grid-title">— 三十六灵魂星图 —</h2>
+<div class="soul-grid" id="sg"></div>
+</div>
+<p style="font-size:.8rem;color:var(--text-s);font-style:italic;margin-top:24px">共 36 问 · 每问揭示一种灵魂倾向 · 无需注册</p>
+<br><br><button class="btn-go" onclick="goTest()">开启星盘</button>
+</section>
+
+<section id="tv" class="hidden">
+<div class="prog-info">
+<span>星轨运转中… 第 <span class="step-n" id="sn">1</span> / 36 问</span><span id="pl">3%</span>
+</div>
+<div class="q-panel" id="qp">
+<div class="q-tag"><span id="qt"></span></div>
+<div class="q-text" id="qx"></div>
+<div class="opts-grid" id="ol"></div>
+<div class="select-toast" id="st">✦ 已锁定你的选择，继续前行 →</div>
+<div class="nav-row">
+<button class="btn-nav" id="pb" onclick="pv()" disabled>← 回溯</button>
+<button class="btn-nav" id="nb" onclick="nv()" disabled>继续 →</button>
+</div>
+</div>
+</section>
+
+<section id="rv" class="hidden result-view">
+<div class="res-scroll" id="rs">
+<div class="res-icon" id="ri"></div>
+<div class="res-label" id="rl"></div>
+<h2 class="res-title" id="rt"></h2>
+<p class="res-sub" id="rsub"></p>
+<div class="res-quote" id="rq"></div>
+<div class="tag-cloud" id="rtg"></div>
+<div class="desc-box" id="rd"></div>
+<div class="info-block ib-bless" id="ibb"><h4>🏆 灵魂天赋</h4><ul id="lbl"></ul></div>
+<div class="info-block ib-curse" id="ibc"><h4>🌑 阴影面</h4><ul id="llc"></ul></div>
+<div class="info-block ib-dest" id="ibd"><h4>🔮 命运转折</h4><ul id="lld"></ul></div>
+
+<!-- ============ 扩展的多维分析区域 ============ -->
+<div class="multi-analysis" id="maArea">
+
+    <!-- 核心三大维度 -->
+    <div class="ma-section">
+        <h3>🔮 灵魂核心光谱</h3>
+        <div class="core-dims" id="coreDims"></div>
+    </div>
+
+    <!-- TOP 3 排名 -->
+    <div class="ma-section">
+        <h3>⭐ 灵魂成分排行</h3>
+        <div class="top-ranks" id="topRanks"></div>
+    </div>
+
+    <!-- 全部36型分数条 -->
+    <div class="ma-section">
+        <h3>✧ 三十六象限完整分析 ✧</h3>
+        <div class="spectrum-bars" id="specBars"></div>
+    </div>
+
+    <!-- 灵魂相性 -->
+    <div class="ma-section">
+        <h3>💫 灵魂相性 · 谁与你共鸣</h3>
+        <div class="compat-grid" id="compGrid"></div>
+    </div>
+
+</div>
+
+</div>
+<div class="share-zone">
+<h3>— 传递命运的火把 —</h3>
+<div class="share-btns">
+<button class="sh-btn" onclick="cpRes()">📜 复制命盘</button>
+<button class="sh-btn" onclick="shWe()">💫 分享给同路人</button>
+<button class="sh-btn" onclick="reDo()">🔄 再投一世的胎</button>
+</div>
+</div>
+</section>
+</div>
+
+<footer><p>三十六天罡人格测验 · 仅供灵魂娱乐 · <a href="#" onclick="reDo()">重置星盘</a></p></footer>
+
+<script>
+// ========== 三十六灵魂原型数据 ==========
+const S = {
+ s1:{e:"🍷",n:"酒鬼",en:"Drunkard",
+ q:`人生苦短，不如干了这杯。`,
+ d:`你是享乐主义的信徒，深信快乐才是人生的终极意义。你拥有感染全场的幽默感和让人卸下防备的亲和力。在你眼中世界是一个巨大的派对，而你是永远的主角。人们围着你笑，因为你从不让气氛冷场。但请记得：最醉人的不是酒精，而是你那颗滚烫的心。`,
+ t:["享乐主义","社交达人","活在当下","幽默风趣","氛围制造者"],
+ b:["天生的社交磁铁，走到哪里都有朋友","能把无聊场合变成欢乐现场","抗压能力极强，总能找到乐子"],
+ c:["容易逃避严肃问题用欢笑掩盖焦虑","有时过度放纵忽视健康与责任","承诺容易随口而出兑现却打折扣"],
+ dest:["学会独处时依然能与自己和解","将享乐精神转化为创造快乐的职业"]},
+
+ s2:{e:"💋",n:"尤物",en:"Siren",
+ q:`我无需刻意迷人——我只是存在，便已是风景。`,
+ d:`你生来就带着难以言喻的魅力磁场。不需要刻意表现，你的存在本身就会吸引目光。你深谙人性的弱点也懂得如何让自己变得不可替代。你对外表和气质有着近乎本能的经营意识——你知道如何用外在的美打开世界的大门，然后用内在的深度留住人心。`,
+ t:["魅力四射","情商高超","审美出众","善于表达","令人难忘"],
+ b:["天然的个人品牌无需营销便自带流量","在人际交往中总是处于有利位置","能用魅力化解敌意赢得同盟"],
+ c:["容易被贴上花瓶标签实力被低估","过度在意他人的评价和外貌","感情生活可能因选择太多而混乱"],
+ dest:["让魅力成为工具而非枷锁","发展被外表遮盖的真实才华"]},
+
+ s3:{e:"🥾",n:"行者",en:"Walker",
+ q:`路不在脚下，在心里。走就是了。`,
+ d:`你是那种默默走路不说废话的人。你不追求聚光灯下的荣耀却总能在关键时刻扛起重任。你的力量来自日复一日的积累，像一块沉默的岩石经得起风霜。别人在讨论梦想时你在铺路；别人在抱怨困难时你已经翻过了山头。`,
+ t:["脚踏实地","坚韧不拔","低调务实","可靠担当","长期主义"],
+ b:["说到做到信誉度极高","能在逆境中保持稳定输出","是团队中最值得托付后背的人"],
+ c:["不善表达功劳常被他人抢走","过于固执有时错失更好的机会","承担过多不懂得拒绝"],
+ dest:["学会适时展示自己的成果和价值","在坚持之外培养灵活变通的能力"]},
+
+ s4:{e:"🧘",n:"僧人",en:"Monk",
+ q:`万物喧嚣，我心如镜。`,
+ d:`你拥有一颗罕见的宁静之心。在外界纷扰不断时你总能找到一个属于自己的精神避难所。你对物质欲望淡然处之对精神世界的追求远胜于世俗成就。这不是逃避而是一种清醒的选择。你像一个隐世的智者偶尔开口便能一语中的。你的平静具有传染力。`,
+ t:["内心平和","精神丰富","淡泊名利","洞察力强","独立自足"],
+ b:["极少被外界情绪所裹挟或操纵","拥有强大的自我对话和精神恢复能力","能看到别人忽略的本质和真相"],
+ c:["可能被视为不合群或冷漠","过度内省可能导致行动力不足","孤独感比常人更深重"],
+ dest:["找到出世与入世之间的平衡点","将内心的智慧转化为可分享的价值"]},
+
+ s5:{e:"🔮",n:"思考者",en:"Thinker",
+ q:`未经审视的人生不值得过。`,
+ d:`你的大脑是一座永不停息的图书馆。你喜欢拆解事物的底层逻辑追问每一个为什么。在别人看到答案的地方你看到的是更多的问题。你享受思维的快感胜过感官的刺激一场高质量的思辨比任何派对都让你兴奋。你可能话不多但每一句都经过深思熟虑。`,
+ t:["逻辑缜密","深度思考","追根究底","独立判断","理性冷静"],
+ b:["能穿透表象直达问题核心","决策质量高少犯低级错误","知识储备深厚是活体百科全书"],
+ c:["想得太多做得太少容易陷入分析瘫痪","过度理性可能伤害亲近之人的感情","完美主义倾向导致迟迟不肯出手"],
+ dest:["设定思考deadline强制自己行动","学习用情感补充理性的盲区"]},
+
+ s6:{e:"🧭",n:"旅行者",en:"Traveler",
+ q:`世界是一本书，不旅行的人只读了一页。`,
+ d:`你的灵魂不属于任何一个固定的地方。新鲜感是你生命的燃料未知的领域是你永恒的方向。你相信最好的教育在路上最深刻的体验来自亲历。对你来说安定不是一个诱人的词它听起来更像是一种温柔的囚禁。你已经走过很多地方或者正在计划下一次出发。`,
+ t:["好奇心强","适应力佳","视野开阔","自由至上","经验丰富"],
+ b:["永远不会感到无聊总有新事物等待探索","跨文化适应能力强到哪里都能生存","阅历带来的智慧和谈吐让人着迷"],
+ c:["难以在一个地方或岗位长久扎根","关系可能因频繁变动而浅尝辄止","物质积累困难家的概念模糊"],
+ dest:["找到一种移动中的稳定生活方式","将旅行的见闻转化为事业或创作"]},
+
+ s7:{e:"🎨",n:"艺术家",en:"Artist",
+ q:`平庸的生活是对才华的谋杀。`,
+ d:`你用不同的频率感知这个世界。一片落叶的颜色一声叹息的余韵一段光影的变化——这些常人忽略的细节在你眼中都是宇宙的语言。你有强烈的表达欲需要把内在的感受外化为某种形式否则就像憋着一口气。你的敏感既是礼物也是负担。但你宁愿痛着清醒也不愿麻木地快乐。`,
+ t:["审美卓越","敏感细腻","创造力强","情感丰沛","追求独特"],
+ b:["能产出触动人心的作品或体验","对美有超越常人的感知和塑造能力","创新是你的默认模式从不甘于复制"],
+ c:["情绪波动大状态好坏直接影响产出","过度追求完美导致作品永远没准备好","批评对你的打击远大于普通人"],
+ dest:["建立稳定的创作习惯不被灵感绑架","学会保护自己的敏感而不是关闭它"]},
+
+ s8:{e:"⚔️",n:"将军",en:"General",
+ q:`胜利不问过程，只认结果。`,
+ d:`你天生就是带队伍的人。当场面混乱时所有人都在看你而你习惯了这种注视。你有清晰的目标感果断的决策力和不容置疑的执行力。失败对你来说不是终点而是情报每一次跌倒都是为了更好地站起来。你可能有强势的一面但你知道温柔解决不了所有问题。`,
+ t:["领导力强","目标导向","果断决绝","抗压王者","结果导向"],
+ b:["危机时刻能迅速稳住局面并带领团队突围","目标清晰很少浪费时间在犹豫上","越挫越勇失败反而激发斗志"],
+ c:["强势风格可能压抑团队成员的主动性","过于聚焦结果过程中伤人在所不惜","工作狂倾向严重牺牲健康和家庭"],
+ dest:["学会授权而非包办培养接班人","在硬朗的外壳下练习柔软的沟通方式"]},
+
+ s9:{e:"⚗️",n:"炼金术士",en:"Alchemist",
+ q:`我能把铅变成黄金，也能把废墟变成奇迹。`,
+ d:`你是现实版的魔法师。别人看到问题时你看到的是改造的机会；别人看到废物时你看到的是待提炼的原材料。你有化腐朽为神奇的直觉和手段——无论是翻盘烂项目挽救一段关系还是在资源匮乏的情况下搞出大事情。限制条件只会激发你更大的潜能。`,
+ t:["资源整合","变通高手","逆风翻盘","创意落地","点石成金"],
+ b:["在资源有限的情况下依然能交出惊艳答卷","善于发现被忽略的价值并将其放大","危机应对能力极强越是绝境越兴奋"],
+ c:["喜欢挑战不可能可能接了不该接的盘","过度自信于自己的炼金术而忽视风险","经常同时开太多炉子精力分散"],
+ dest:["学会筛选哪些铅真的值得去炼","把一次性的炼金能力转化为系统化的方法论"]},
+
+ s10:{e:"👁️",n:"占星师",en:"Seer",
+ q:`星星从不撒谎，只是大多数人不懂得阅读它们。`,
+ d:`你有一种近乎第六感的直觉力。你能在别人开口之前读懂空气中的微妙变化在数据出来之前嗅到趋势的方向。你相信世间万物彼此关联看似无关的事件背后隐藏着同一套密码。理性的人觉得你玄乎但你的直觉一次次被事实证明是对的。`,
+ t:["直觉敏锐","洞察人性","趋势嗅觉","神秘气质","预判准确"],
+ b:["能在信息不全的情况下做出高质量判断","对人性和动机的洞察力远超常人","能提前感知风险和机会抢占先机"],
+ c:["直觉难以证明和量化常被质疑不科学","过度依赖直觉可能忽略重要客观数据","神秘感让人觉得难以接近或信任"],
+ dest:["建立一套方法来验证和校准你的直觉","学会用数据和事实翻译你的洞见给别人听"]},
+
+ s11:{e:"🗡️",n:"游侠",en:"Wanderer",
+ q:`我的剑不为王权而拔，只为心中正义。`,
+ d:`你是一只无法被驯服的野鸟。规则是用来参考的不是用来遵守的体制是用来利用的不是用来效忠的。你有自己的一套道德准则虽然和社会主流不完全吻合但你活得坦荡。你崇尚自由胜过安全崇尚真实胜过得体。你可能看起来散漫甚至叛逆但在你最在乎的事情面前你会展现出令所有人意外的忠诚和勇气。`,
+ t:["自由不羁","侠义心肠","特立独行","反叛精神","真实坦率"],
+ b:["不受常规束缚能看到被体制屏蔽的可能性","在紧急关头敢做敢当不计后果","活得真实几乎没有面具和伪装"],
+ c:["难以适应需要严格服从的环境","冲动行事可能惹来不必要的麻烦","长期的游离状态可能导致归属感缺失"],
+ dest:["找到既能保留自由又能发挥价值的位置","将反叛能量转化为建设性的变革力量"]},
+
+ s12:{e:"📚",n:"智者",en:"Sage",
+ q:`我知道得越多，就越知道自己一无所知。`,
+ d:`你是知识的守门人也是智慧的传播者。你对学习有一种近乎虔诚的热情不是为了炫耀而是因为求知本身就是你存在的意义。你的大脑像一个精心整理的图书馆随时可以调取任何领域的知识来回答问题或指导决策。年轻人视你为导师同辈视你为你权威而你始终保持着谦逊。`,
+ t:["博学多才","智慧深沉","谦逊包容","循循善诱","终身学习者"],
+ b:["知识储备覆盖面广几乎无所不知","能够用简单的语言解释复杂的概念","受人尊敬和信赖意见分量很重"],
+ c:["可能陷入知道太多的分析瘫痪","倾向于教导多于倾听显得好为人师","知识广博可能导致每个领域都浅尝辄止"],
+ dest:["从收集知识转向创造智慧","学会倾听而非总是给出答案"]},
+
+ // 第二组
+ s13:{e:"🎭",n:"小丑",en:"Jester",
+ q:`笑是我最好的面具，也是我最锋利的武器。`,
+ d:`你是人群中的开心果但很少有人知道笑容背后的重量。你用幽默作为盾牌挡住所有试图靠近真实的目光。你擅长自嘲也擅长调侃别人——表面上是为了活跃气氛实际上是在试探谁能看穿你的伪装。你的笑话里藏着最深的真相你的笑声里藏着最重的孤独。`,
+ t:["幽默天赋","洞察荒诞","以笑解忧","表面乐观","情感防御"],
+ b:["在任何场合都能制造轻松氛围","用幽默化解冲突和尴尬的能力一流","让人卸下防备愿意向你敞开心扉"],
+ c:["习惯性用玩笑回避真正的情感交流","内心积压的情绪无处宣泄可能导致崩溃","别人以为你永远没事所以忽略你的痛苦"],
+ dest:["允许自己在信任的人面前摘下面具","把幽默从防御武器转变为连接工具"]},
+
+ s14:{e:"👑",n:"君王",en:"Ruler",
+ q:`王座不是我想要的，但它必须属于我。`,
+ d:`你有天然的气场和掌控欲。不是你渴望权力而是权力似乎自动流向你。你在混乱中自带秩序在无序中自发组织。你不是那种靠嗓门压人的领导者而是通过一种令人信服的威严让周围的人自然归顺。你清楚自己的位置也清楚别人的位置——并且你认为这很公平因为这是自然秩序的一部分。`,
+ t:["天生领袖","掌控全局","秩序维护","威严自信","责任担当"],
+ b:["能让混乱的局面迅速归于有序","有承担重大决策责任的勇气和能力","团队成员在你的带领下有安全感"],
+ c:["控制欲过强可能让身边的人感到窒息","难以接受被挑战或被反驳","高处不胜寒真心朋友越来越少"],
+ dest:["学会授权和放手让他人也有成长的空间","区分必要的控制和有害的操控"]},
+
+ s15:{e:"💔",n:"受难者",en:"Martyr",
+ q:`我的痛苦是有意义的——因为它保护了我爱的人。`,
+ d:`你是那个总是说"我来吧"的人。你习惯性地把自己的需求放在最后把别人的幸福放在第一位。你以为这是一种美德但有时候这只是一种不敢面对自己需求的逃避。你用牺牲来证明自己的价值用受苦来换取存在的意义。但请记住：一个空杯子倒不出水来。`,
+ t:["自我牺牲","利他主义","坚韧忍耐","深情厚意","责任感过剩"],
+ b:["在最艰难的时刻是团队的定海神针","对他人的需求和感受有极高的敏感度","愿意为信念和所爱之人付出一切代价"],
+ c:["过度牺牲导致身心俱疲却无人知晓","用受害者心态处理人际关系让人有压力","不会索取导致需求长期被忽视"],
+ dest:["学会在付出的同时为自己留一份空间","认识到照顾好自己才能更好地照顾别人"]},
+
+ s16:{e:"🔥",n:"叛逆者",en:"Rebel",
+ q:`规则是用来打破的，除非我能证明它不该存在。`,
+ d:`你骨子里刻着一个大大的"不"。不是因为你想制造麻烦而是因为你觉得大多数规则都是错的——或者说至少不适合你。你有强烈的正义感和改革冲动看不惯不合理的事情就会忍不住出手。你可能经常碰壁但你每次站起来时眼神更加坚定。世界需要你这样的人来推动变革。`,
+ t:["打破常规","挑战权威","独立思考","正义感强","创新破坏"],
+ b:["敢于质疑现状推动社会和组织进步","不受传统思维局限能看到全新路径","在僵化的环境中是唯一的变数"],
+ c:["为了反对而反对可能失去建设的方向","频繁冲突导致人际关系紧张","难以在任何体系中长久立足"],
+ dest:["将破坏性的能量引导到创造性的方向","学会选择值得战斗的战场而不是全面开战"]},
+
+ s17:{e:"🌿",n:"治愈者",en:"Healer",
+ q:`每个人的伤口我都看得见，而我无法视而不见。`,
+ d:`你有一种近乎本能的治愈力。不是医术上的——虽然你也可能有——而是一种让受伤的灵魂感到安全和被理解的能力。你倾听时不评判你陪伴时不急于给出建议。人们在你身边会莫名其妙地感觉好起来但他们说不清为什么。你的能量场本身就是一种疗愈。`,
+ t:["共情超群","倾听大师","温柔坚定","心灵抚慰","无条件接纳"],
+ b:["能让焦虑的人平静下来让悲伤的人找到出口","在危机中是所有人的情感避风港","你的存在本身就给人带来安慰"],
+ c:["过度吸收他人的负面能量导致自身耗竭","边界感模糊不知道何时该停止给予","常常忽略自己的需求去满足别人的"],
+ dest:["建立健康的情感边界保护自己的能量","学会接受有些人你无法拯救的事实"]},
+
+ s18:{e:"🎪",n:"表演者",en:"Performer",
+ q:`聚光灯熄灭的那一刻，我才真正开始怀疑自己是谁。`,
+ d:`舞台是你的生命线。无论是字面意义上的舞台还是生活中的各种"舞台"——你需要观众需要掌声需要被看见被认可。你有一种转换身份的本领在不同的人面前展现不同的面貌而且每一种都如此真实以至于你自己偶尔也会困惑哪一个才是真的你。答案可能是：全部都是。`,
+ t:["表现力强","魅力四射","角色切换自如","感染力爆棚","渴望认可"],
+ b:["在任何场合都能成为焦点并带动气氛","极强的适应能力能融入各种圈子","能把平凡的事情演绎得精彩绝伦"],
+ c:["过度依赖外部认同导致自我价值不稳定","不同面孔之间可能出现矛盾和分裂感","独处时容易陷入空虚和自我怀疑"],
+ dest:["找到不需要观众的自我确认来源","整合不同的面向形成一个更完整真实的自我"]},
+
+ s19:{e:"📖",n:"说书人",en:"Storyteller",
+ q:`每个人的一生都是一个故事，我只是负责把它们讲出来。`,
+ d:`你是行走的档案馆。你记得每个人告诉过你的每件事每个故事的细节每种情感的纹理。你不仅收集故事你还懂得如何讲述——用恰到好处的节奏恰到好处的停顿恰到好处的情感。人们愿意向你倾诉因为他们知道你会认真听完并且也许某天会把它变成一个动人的篇章。`,
+ t:["故事收集","记忆惊人","叙事天才","倾听专注","意义编织"],
+ b:["拥有惊人的记忆力和细节捕捉能力","能把平淡的经历讲述得引人入胜","是群体记忆的保管者和文化的传递者"],
+ c:["沉浸在故事中可能忽略了当下的真实体验","分不清哪些是自己的人生哪些是借来的故事","可能无意中泄露了他人的隐私"],
+ dest:["从记录者变为创作者写出自己的原创故事","平衡收集与创作不要只做别人的镜子"]},
+
+ s20:{e:"⚡",n:"竞技者",en:"Competitor",
+ q:`第二名就是第一个输家。`,
+ d:`你的血液里流淌着胜负欲。这不是虚荣——而是一种深刻的驱动力让你不断push自己的极限。你享受竞争的过程胜过结果因为只有在对抗中你才能感受到自己真正活着。你可能看起来咄咄逼人但那只是因为你尊重每一个对手包括你自己。平庸是你最大的恐惧。`,
+ t:["胜负心强","永不服输","目标驱动","自我突破","竞技精神"],
+ b:["在竞争中能激发出最佳状态","不断突破自己的极限追求卓越","有强大的动力系统不需要外部鞭策"],
+ c:["无法接受失败可能因害怕输而不敢开始","把所有关系都变成竞争导致亲密关系困难","赢的时候孤独因为没有人理解你的野心"],
+ dest:["学会欣赏对手而非仅仅击败他们","定义多元的成功标准不只在输赢"]},
+
+ s21:{e:"🌙",n:"守夜人",en:"Night Watch",
+ q:`你们睡吧，我来看守黎明前的黑暗。`,
+ d:`你是那个在所有人入睡后依然醒着的人。不是失眠——而是一种自觉的选择。你守护着那些大家不愿意面对的东西：恐惧、不确定性、那些藏在暗处的真相。你沉默寡言但你的沉默是最响亮的承诺。人们可能不太注意你但没有你的夜晚是不安全的。`,
+ t:["默默守护","高度警觉","忠诚可靠","隐忍坚毅","黑暗行者"],
+ b:["在最危险的时刻是唯一清醒的人","忠诚度极高一旦承诺便绝不背弃","能看到别人在光亮中忽略的隐患"],
+ c:["过度警惕导致无法放松和享受生活","沉默寡言让人难以接近和理解","付出往往无人知晓容易被忽视"],
+ dest:["学会在守护之余也让自己被守护","适度表达让你的付出被人看见"]},
+
+ s22:{e:"🎯",n:"猎人",en:"Hunter",
+ q:`锁定目标的那一刻，世界只剩下我和猎物。`,
+ d:`你有猎人的眼睛和本能——一旦锁定了目标就没有什么能让你分心。你的专注力是可怕的资源你能排除一切干扰直到达成目的。你不是那种四处撒网的人你是一个目标一个目标地精确击破。耐心是你的美德爆发力是你的武器。`,
+ t:["极致聚焦","目标导向","耐心追踪","精准出击","狩猎本能"],
+ b:["一旦确定目标就能排除万难坚持到底","有惊人的耐心能长期追踪不轻言放弃","执行效率高不浪费时间和资源在无关事物上"],
+ c:["过度专注可能错过沿途的其他机会","对待人际关系也可能像狩猎一样功利","目标达成后的空虚感强烈需要立刻寻找下一个"],
+ dest:["学会在追逐目标的过程中欣赏风景","将猎人精神应用于有意义的目标而非所有事"]},
+
+ s23:{e:"🌊",n:"弄潮儿",en:"Wave Rider",
+ q:`我不预测浪的方向——我就是浪。`,
+ d:`你是那种永远踩在时代节拍上的人。你不需要追赶潮流你就是潮流本身——或者说你总能比潮流快半步感知到风向的变化然后优雅地转身。你灵活善变但不浅薄每一次转向背后都有敏锐的判断。你在大起大落中如鱼得水稳定的生活反而让你窒息。`,
+ t:["嗅觉灵敏","随遇而安","顺势而为","灵活多变","冲浪达人"],
+ b:["在变化剧烈的环境中表现出色","能快速调整策略适应新局面","拥有独特的时机把握能力总在对的时间做对的事"],
+ c:["缺乏长期规划可能错失深度积累的机会","变化太快让身边人跟不上节奏","可能在追求新鲜的过程中丢失了重要的东西"],
+ dest:["在灵活性之上叠加一些稳定性","找到值得长期投入的领域深耕"]},
+
+ s24:{e:"🕳️",n:"哲学家",en:"Philosopher",
+ q:`我不是在思考人生——我是在审视思考本身。`,
+ d:`你和普通思考者的区别在于他们思考问题的答案而你思考问题本身的意义。你追问的是元层面的事：我们为什么这样定义成功？时间的本质是什么？自由意志是否存在？这些思考让你显得深沉但也让你在日常生活中偶尔显得格格不入——毕竟不是每个人都想在早餐桌上讨论虚无。`,
+ t:["终极追问","抽象思维","存在探索","逻辑严密","思想深邃"],
+ b:["能看到事物最深层的本质和联系","思维方式独特常能提出颠覆性观点","在需要深度思考的领域无可替代"],
+ c:["过度思虑导致行动力严重不足","日常对话中显得过于深沉吓跑普通人","可能陷入虚无主义找不到行动的意义"],
+ dest:["将哲学思考转化为可实践的生活智慧","找到一群能和你进行深度对话的同道"]},
+
+ s25:{e:"👶",n:"孩童",en:"Innocent",
+ q:`世界还是那么神奇，对吧？`,
+ d:`你保留了大多数人早已丢失的东西——那份纯粹的惊奇感。一朵云的形状一只蚂蚁的搬家都能让你驻足良久。你相信美好的事情即将发生即使经历过失望。你的天真不是无知而是一种主动选择的勇气：明知世界不够完美依然选择相信它值得热爱。这种品质在成人世界里稀有而珍贵。`,
+ t:["纯真烂漫","好奇心盛","乐观天真","相信美好","简单直接"],
+ b:["拥有罕见的积极性和希望感","能发现生活中被大人忽略的美好","真诚待人没有城府让人愿意亲近"],
+ c:["过于天真可能被有心人利用","遇到挫折时世界观容易崩塌","在需要成熟的场合显得不够专业"],
+ dest:["保持纯真的同时发展辨别和保护能力","学会在不完美的世界里守护自己的童心"]},
+
+ s26:{e:"🎻",n:"音乐家",en:"Musician",
+ q:`我用耳朵听见世界的骨架，用音符重建它的灵魂。`,
+ d:`你的世界是有旋律的。一段对话的语调脚步声的节奏风吹过树叶的频率——在你耳中都构成了一首只有你能听见的曲子。音乐不仅是你的爱好它是你理解世界和表达自我的母语。当你无法用语言描述一种情感时音乐替你说出了所有。`,
+ t:["听觉敏感","韵律天赋","情感共鸣","艺术表达","灵魂共振"],
+ b:["能用非语言的方式传达最复杂的情感","对声音和节奏有天生的敏感度","音乐是你最忠实的朋友和出口"],
+ c:["过度沉浸在自己的音乐世界中可能与现实脱节","情感表达过于依赖音乐导致语言沟通障碍","对噪音和环境音异常敏感影响日常生活"],
+ dest:["将音乐天赋扩展到更广泛的创意领域","学会用语言辅助音乐更好地与世界连接"]},
+
+ s27:{e:"🏛️",n:"建筑师",en:"Architect",
+ q:`在我动第一块砖之前，整座城堡已经在脑海中建好了。`,
+ d:`你是系统的构建者。你看到的不是一个项目而是一整个生态系统——每个部分如何关联如何支撑如何演进都在你脑中有清晰的蓝图。你喜欢从底层设计而不是在表层修补。你的思维是三维的立体的结构化的。混乱是你最大的敌人秩序是你最高的美学。`,
+ t:["系统思维","结构设计","长远规划","条理分明","宏观视野"],
+ b:["能设计和构建复杂且可持续的系统","做事有章法有条理极少出现低级失误","在需要整体规划的领域是不可缺少的角色"],
+ c:["过度追求完美蓝图可能迟迟不肯动手","对细节的执着可能拖慢整体进度","灵活性不足面对突发变化时反应较慢"],
+ dest:["学会接受80分的完成优于100分的空想","在架构的刚性中加入弹性空间以应对变化"]},
+
+ s28:{e:"🗝️",n:"解锁者",en:"Unlocker",
+ q:`每一扇紧闭的门后面都有一个等着我去打开的故事。`,
+ d:`你有打开心门的天赋。不是物理的门——而是人心的门。那些封闭的防御的戒备的在你面前都会不自觉地松动。你有一种让人想要倾诉的魔力不是因为你问了什么而是因为你营造了一种安全到可以展示脆弱的氛围。你是秘密的守护者和心结的解锁者。`,
+ t:["打开心扉","建立信任","秘密守护","心理洞察","安全港湾"],
+ b:["能让最防备的人放下戒备敞开心扉","是所有人愿意倾诉的对象和秘密的保险箱","擅长帮助他人突破心理障碍"],
+ c:["承载了太多他人的秘密和情绪负担自己不堪重负","可能被利用来获取他人的私密信息","自己的心门却很难向别人打开"],
+ dest:["建立清晰的职业边界不让私人心理咨询变成免费治疗","学会反向使用这个天赋——也让自己被理解和打开"]},
+
+ s29:{e:"🔬",n:"发明家",en:"Inventor",
+ q:`还没人做过的东西？太好了，正合我意。`,
+ d:`你脑子里装满了从未存在于这个世界上的东西。你不仅仅是有创意——你是创造性的源头。别人改进现有方案你发明全新的范式。你享受从零到一的快感哪怕过程中充满了失败和嘲笑。你的工作室（无论是实体的还是脑海中的）是一个充满可能性的实验室。`,
+ t:["原始创新","从零到一","实验精神","技术狂热","颠覆想象"],
+ b:["能产生真正原创的想法和方案","不怕失败把实验视为必经之路","技术热情和好奇心驱动持续学习和探索"],
+ c:["想法多于执行很多概念停留在纸面上","可能过于超前而不被当下环境接受","对重复性工作和商业化落地缺乏耐心"],
+ dest:["找一个能帮你落地的搭档弥补执行短板","学会评估哪些疯狂想法值得投入资源"]},
+
+ s30:{e:"🌸",n:"园丁",en:"Gardener",
+ q:`最快的捷径是慢慢来。`,
+ d:`你懂得时间的魔法。你愿意为一颗种子等上一个季节为一个梦想等上十年。你不急功近利不是因为懒散而是因为你深深理解生长的规律不能催促。你细心照料耐心浇灌然后在恰当的时候收获惊喜。在这个快餐时代你的慢是一种奢侈也是一种智慧。`,
+ t:["耐心培育","长期耕耘","细致呵护","静待花开","有机生长"],
+ b:["能坚持做一件需要很长时间才有回报的事","对人和事的成长有极大的耐心和信心","培养出来的东西根基深厚生命力顽强"],
+ c:["可能被认为缺乏效率和进取心","过度的等待可能错失主动出击的最佳时机","对不可控的因素（天气、他人）过于被动"],
+ dest:["在耐心的基础上增加主动干预的意识","学会区分值得等待的和应该放手的事物"]},
+
+ s31:{e:"⚖️",n:"法官",en:"Judge",
+ q:`真相只有一个，而我会找到它。`,
+ d:`你有天生的公正感和明辨是非的能力。在各方各执一词的争论中你总能抽丝剥茧还原事实的全貌。你不会被情绪左右不会被权势震慑也不会被利益收买。你的判断基于证据和逻辑而非偏好和偏见。这让有些人敬畏也让有些人不安——因为在你面前谎言无处遁形。`,
+ t:["公正无私","明辨是非","证据至上","冷静裁决","原则性强"],
+ b:["能在复杂的争议中做出公正的判断","坚持原则不被任何一方左右","是团队和组织中最可靠的仲裁者"],
+ c:["过于强调公正可能显得冷漠无情","黑白分明的思维可能遗漏灰色地带的复杂性","做决定时的压力巨大怕误判"],
+ dest:["学会在公正之外加入温度和同理心","接受有些问题没有标准答案的事实"]},
+
+ s32:{e:"🦊",n:"狐狸",en:"Fox",
+ q:`聪明人不硬碰硬，聪明人绕过去。`,
+ d:`你是生存大师。你不够强壮不够有权势不够有资源但你够聪明。你知道什么时候该前进什么时候该后退什么时候该装傻什么时候该亮牌。你的智慧不是书本上学来的而是在一次次摸爬滚打中磨练出来的实用智慧。你不是最正直的那一个但你通常是最能活下来的那一个。`,
+ t:["机智灵活","生存本能","审时度势","曲线救国","务实精明"],
+ b:["在各种环境下都能找到生存之道","善于利用有限的资源达到目标","危机应变能力极强能快速找到出路"],
+ c:["过于圆滑可能被视为不值得信任","实用主义至上可能牺牲道德底线","长期来看缺乏坚定的立场和原则"],
+ dest:["在狐狸的狡黠中加入狮子的正直","找到值得坚守的底线并始终不逾越"]},
+
+ s33:{e:"🦁",n:"狮子",en:"Lion",
+ q:`我不吼叫的时候，你们最好记住我也在这里。`,
+ d:`你有与生俱来的威严。不需要刻意展示力量你的存在本身就是一种宣言。你自信但不过分张扬强大但不过分霸道。你保护你在意的人毫不退缩面对威胁时你的气势足以让对方重新考虑自己的选择。你是丛林法则中的王者但也是一个有尊严的王者。`,
+ t:["威严霸气","自信满满","保护欲强","王者风范","勇气非凡"],
+ b:["在关键时刻能镇住场面带来安全感","有强大的个人魅力和号召力","面对威胁和压力时绝不退缩"],
+ c:["强势的气场可能无意中压制身边的人","难以示弱和求助认为那是弱者的行为","期望过高对自己和他人都可能造成伤害"],
+ dest:["学会展示脆弱的一面那不是软弱是信任","用力量保护而非控制身边的人"]},
+
+ s34:{e:"🐺",n:"狼",en:"Wolf",
+ q:`独行可以走得很快，但群行才能走得更远。`,
+ d:`你深刻理解群体的力量。你不是那种独自闪耀的英雄型人物你是团队的中坚——可靠忠诚默默贡献。你对群体有强烈的归属感和忠诚度一旦认定了自己的族群就会倾尽所有去守护。你的力量不来自个体而来自集体你最大的成就是看着整个群体变得更好。`,
+ t:["群体忠诚","团队协作","默默奉献","集体荣誉","守护族群"],
+ b:["是团队中最可靠的成员之一","对组织和群体有极高的忠诚度和归属度","擅长在团队中发挥配合和支援作用"],
+ c:["过度依赖群体可能导致独立性不足","对背叛和离开的反应非常激烈","可能为了群体利益牺牲个人的需求和成长"],
+ dest:["在忠诚的同时保持独立的思考和判断","学会在必要时为自己和群体争取更好的条件"]},
+
+ s35:{e:"🦋",n:"变形者",en:"Shapeshifter",
+ q:`我没有固定的形状——因为我可以是任何样子。`,
+ d:`你是变色龙般的存在。不是虚伪——而是一种惊人的适应性。你能在不同的环境和人群中自然地调整自己的行为方式和表达风格。这不是表演而是你真的有多重面向而且每一面都是真实的你。你像水一样能填满任何容器的形状。这种灵活性让你在多元化的环境中游刃有余但也让你偶尔困惑于自己的核心究竟是什么。`,
+ t:["多面适应","灵活变身","融入任何环境","角色丰富","流动身份"],
+ b:["能在任何文化和环境中快速融入并发挥作用","多视角多立场让你能看到问题的各个角度","极少被单一的身份或角色所定义和限制"],
+ c:["身份流动性过大可能导致核心认同模糊","别人可能觉得你不够真实或有欺骗性","频繁切换状态可能导致精力分散和疲惫"],
+ dest:["在多种形态之下找到一个不变的核心锚点","减少不必要的变形保存精力用于真正重要的事"]},
+
+ s36:{e:"✨",n:"引路人",en:"Guide",
+ q:`我走过的弯路就是为了让你不必再走一遍。`,
+ d:`你不是告诉你该做什么的人——你是帮你找到自己答案的人。你有丰富的阅历和智慧但你从不居高临下地灌输。你更像是一盏灯照亮前方的路但走路的是对方自己。你最大的满足感来自于看到别人在你的启发下找到了自己的方向然后大步向前。`,
+ t:["人生导师","经验传承","启发引导","点亮方向","助人自助"],
+ b:["能用自己的经历帮助他人避免同样的错误","善于提问和引导而非直接给答案","见证他人成长的成就感是无与伦比的"],
+ c:["过度关注他人成长可能忽略自己的生活","可能不自觉地想让别人走自己走过的路","帮助者的倦怠感——付出了很多却不一定得到回报"],
+ dest:["在引路的同时也继续走自己的路","学会接受每个人都有自己的时区和轨迹"]}
+};
+
+const keys = Object.keys(S);
+
+/* 灵魂相性配置：每种类型与哪些类型最契合 */
+const compatMap = {
+ 's1':['s2','s6','s13','s18'], 's2':['s1','s7','s18','s28'], 's3':['s8','s30','s34','s36'],
+ 's4':['s5','s10','s12','s24'], 's5':['s4','s10','s24','s27'],  's6':['s1','s11','s23','s25'],
+ 's7':['s2','s19','s26','s29'],  's8':['s3','s14','s33','s34'],  's9':['s11','s29','s32','s36'],
+ 's10':['s4','s5','s22','s24'],  's11':['s6','s9','s16','s23'],  's12':['s4','s5','s36'],
+ 's13':['s1','s18','s19','s20'],  's14':['s8','s33','s31','s34'],  's15':['s17','s30','s34','s36'],
+ 's16':['s11','s20','s29','s35'],  's17':['s15','s28','s30','s36'], 's18':['s2','s13','s19','s35'],
+ 's19':['s7','s13','s18','s26'],  's20':['s13','s22','s33','s8'],  's21':['s3','s30','s34','s4'],
+ 's22':['s10','s20','s32','s9'],   's23':['s6','s11','s25','s35'],  's24':['s4','s5','s10','s12'],
+ 's25':['s6','s23','s30','s36'],   's26':['s7','s19','s17','s24'],  's27':['s5','s9','s31','s32'],
+ 's28':['s2','s17','s35','s36'],   's29':['s7','s9','s16','s27'],  's30':['s3','s15','s17','s25'],
+ 's31':['s14','s27','s32','s33'],  's32':['s9','s27','s31','s22'],  's33':['s8','s20','s31','s14'],
+ 's34':['s3','s8','s15','s21'],   's35':['s11','s18','s23','s28'],  's36':['s3','s9','s12','s28']
+};
+const compatLabels = ["灵魂伴侣","知己","盟友","同行者"];
+
+// 维度映射：用于计算三大核心光谱
+const dimA = { inner:['s4','s5','s10','s12','s21','s24'], outer:['s1','s2','s6','s11','s13','s18'] };
+const dimB = { rational:['s5','s8','s10','s12','s24','s31'], emotional:['s2','s7','s13','s17','s18','s26'] };
+const dimC = { order:['s3','s8','s12','s14','s27','s31'], chaos:['s7','s9','s11','s16','s23','s29'] };
+
+// ========== 题库 ==========
+function buildQs(){
+ return[
+ {q:"周五晚上有人组局你的第一反应是？",o:[
+  {t:"终于来了我先看看谁都在带上两瓶好酒",k:"s1"},
+  {t:"什么活动有意思我才去",k:"s5"},
+  {t:"正好可以认识些新朋友展示一下",k:"s2"},
+  {t:"算了我想安静看书冥想",k:"s4"}]},
+ {q:"如果生命只剩最后一天你会怎么度过？",o:[
+  {t:"叫上所有好友开一场终极派对",k:"s1"},
+  {t:"完成那件一直想做却没做的事",k:"s6"},
+  {t:"和家人安静地在一起",k:"s3"},
+  {t:"写下一生的心得留给后人",k:"s12"}]},
+ {q:"走进一个全是陌生人的房间你会怎么做？",o:[
+  {t:"自然地微笑环顾等别人来接近",k:"s2"},
+  {t:"找个角落先观察一下局势",k:"s10"},
+  {t:"主动走向看起来最有趣的那个人",k:"s1"},
+  {t:"拿出手机假装有事减少尴尬",k:"s5"}]},
+ {q:"收到一条暧昧但不明确的表白消息你会？",o:[
+  {t:"巧妙回应保持神秘感让对方猜",k:"s2"},
+  {t:"直接问清楚对方到底是什么意思",k:"s8"},
+  {t:"分析这条消息背后的各种可能性",k:"s5"},
+  {t:"装作没看见避免复杂局面",k:"s4"}]},
+ {q:"团队遇到一个大项目大家在讨论策略你会？",o:[
+  {t:"已经开始默默地做前期准备工作了",k:"s3"},
+  {t:"提出一个大胆的创新方向",k:"s7"},
+  {t:"分析每个方案的可行性和风险",k:"s5"},
+  {t:"主动站出来分配任务和协调节奏",k:"s8"}]},
+ {q:"关于成功的定义你最认同哪个？",o:[
+  {t:"每天比昨天进步一点点日积月累",k:"s3"},
+  {t:"做出了让自己骄傲的作品",k:"s7"},
+  {t:"实现了财务自由和时间自由",k:"s9"},
+  {t:"影响了很多改变了些什么",k:"s12"}]},
+ {q:"一个人独处的周末你最喜欢做什么？",o:[
+  {t:"冥想瑜伽或者只是静静地发呆",k:"s4"},
+  {t:"整理房间打扫卫生享受秩序感",k:"s3"},
+  {t:"看一部深奥的电影或读完一本书",k:"s5"},
+  {t:"出门散步漫无目的地走走",k:"s6"}]},
+ {q:"当周围人都陷入恐慌时你通常是什么状态？",o:[
+  {t:"异常平静仿佛置身事外",k:"s4"},
+  {t:"快速分析局势找出最优解",k:"s8"},
+  {t:"跟着一起慌但努力掩饰",k:"s13"},
+  {t:"直觉告诉我该怎么做我就怎么做",k:"s10"}]},
+ {q:"买一件重要的大件物品前你会怎么做？",o:[
+  {t:"花几天研究所有参数评测和对比",k:"s5"},
+  {t:"凭感觉买差不多就行",k:"s1"},
+  {t:"问问身边懂行的朋友推荐",k:"s12"},
+  {t:"直接买最好的贵的就是对的",k:"s2"}]},
+ {q:"有人说了一个你认为错误的观点你会？",o:[
+  {t:"内心立刻开始构建反驳论据",k:"s5"},
+  {t:"笑着点头不想破坏气氛",k:"s13"},
+  {t:"温和引导对方自己发现问题",k:"s10"},
+  {t:"直接指出错误并提供正确答案",k:"s8"}]},
+ {q:"如果你突然得到一笔足够一年不上班的钱第一件事是？",o:[
+  {t:"订一张去最远地方的机票",k:"s6"},
+  {t:"报一门一直想学的课程",k:"s12"},
+  {t:"租个工作室专心做自己的项目",k:"s7"},
+  {t:"投资理财让钱生出更多的钱",k:"s9"}]},
+ {q:"以下哪种状态让你最难受？",o:[
+  {t:"每天走同样的路吃同样的饭",k:"s6"},
+  {t:"被迫参加无聊的社交应酬",k:"s4"},
+  {t:"手头的工作毫无创造性可言",k:"s7"},
+  {t:"被人管束不能自己做决定",k:"s11"}]},
+ {q:"看到一片美丽的日落你的反应是？",o:[
+  {t:"掏出手机拍照然后修图发朋友圈",k:"s2"},
+  {t:"静静地看着试图记住每一个颜色",k:"s7"},
+  {t:"想着明天天气会不会一样好",k:"s5"},
+  {t:"想叫朋友一起来喝酒看日落",k:"s1"}]},
+ {q:"如果要你描述自己你会用什么比喻？",o:[
+  {t:"一首还没写完的诗",k:"s7"},
+  {t:"一座坚固的城堡",k:"s3"},
+  {t:"一条奔流不息的河",k:"s6"},
+  {t:"一面映照万物的镜子",k:"s10"}]},
+ {q:"团队项目中出了重大失误作为成员你会？",o:[
+  {t:"主动承担责任并立即组织补救",k:"s8"},
+  {t:"分析原因写出详细的复盘报告",k:"s5"},
+  {t:"安抚大家的情绪别让团队散了",k:"s17"},
+  {t:"想办法把坏事变成好事",k:"s9"}]},
+ {q:"你更欣赏哪种历史人物？",o:[
+  {t:"横扫千军的开国帝王",k:"s14"},
+  {t:"隐居山林的世外高人",k:"s4"},
+  {t:"周游列国的探险先驱",k:"s6"},
+  {t:"留下不朽著作的思想巨匠",k:"s12"}]},
+ {q:"接到一个预算为零但必须出效果的任务你的态度是？",o:[
+  {t:"太好了限制越多越能逼出创意",k:"s9"},
+  {t:"这不合理我需要先争取资源",k:"s3"},
+  {t:"看看能不能借力打力整合免费资源",k:"s5"},
+  {t:"算了这种项目做了也没意义",k:"s4"}]},
+ {q:"你觉得最有成就感的事是什么？",o:[
+  {t:"把一团糟的局面扭转成漂亮的结果",k:"s9"},
+  {t:"从零开始创造出独一无二的东西",k:"s7"},
+  {t:"带领团队打赢了一场硬仗",k:"s8"},
+  {t:"帮助一个迷茫的人找到了方向",k:"s36"}]},
+ {q:"第一次见到某人你通常会最先注意到什么？",o:[
+  {t:"对方的穿着打扮和整体气质",k:"s2"},
+  {t:"某种说不清的感觉这个人不对劲或很特别",k:"s10"},
+  {t:"对方说话的内容和逻辑",k:"s5"},
+  {t:"对方的行为举止是否真诚",k:"s3"}]},
+ {q:"做一个重要决定前你主要依据什么？",o:[
+  {t:"Gut feeling我的直觉很少出错",k:"s10"},
+  {t:"详尽的数据分析和利弊对比",k:"s5"},
+  {t:"过去的经验和类似案例",k:"s12"},
+  {t:"先做了再说边做边调整",k:"s8"}]},
+ {q:"公司规定一项你觉得不合理的新政策你会？",o:[
+  {t:"表面配合私下按自己理解的方式操作",k:"s11"},
+  {t:"正式提出质疑和建议修改方案",k:"s5"},
+  {t:"严格执行规则就是规则",k:"s3"},
+  {t:"说服同事一起反馈形成压力",k:"s8"}]},
+ {q:"以下哪种情况最让你感到活着？",o:[
+  {t:"打破常规做了一件出格的事",k:"s11"},
+  {t:"到达了一个从未去过的地方",k:"s6"},
+  {t:"完成了一件想了很久的创作",k:"s7"},
+  {t:"帮到了一个真正需要帮助的人",k:"s36"}]},
+ {q:"朋友来找你倾诉烦恼你的第一反应通常是？",o:[
+  {t:"认真听完然后给出分析和建议",k:"s12"},
+  {t:"陪着一起骂情绪共鸣最重要",k:"s13"},
+  {t:"用提问引导对方自己找到答案",k:"s10"},
+  {t:"直接告诉对方应该怎么办",k:"s8"}]},
+ {q:"在聚会上你通常是扮演什么角色？",o:[
+  {t:"讲笑话活跃气氛的那个",k:"s13"},
+  {t:"安静坐在角落观察大家的那个",k:"s21"},
+  {t:"站在中间成为话题中心",k:"s18"},
+  {t:"帮大家拍照记录美好时刻",k:"s19"}]},
+ {q:"面对一项极具挑战性的比赛或竞标你会？",o:[
+  {t:"全力以赴我要拿第一",k:"s20"},
+  {t:"仔细研究对手找出他们的弱点",k:"s22"},
+  {t:"专注于把自己的表现做到最好",k:"s7"},
+  {t:"评估风险收益比再决定投入多少",k:"s5"}]},
+ {q:"深夜独处时你最容易想到的是什么？",o:[
+  {t:"今天有没有哪里做得不够好",k:"s4"},
+  {t:"未来有哪些可能性在等待着我",k:"s6"},
+  {t:"那些我没能说出口的话",k:"s17"},
+  {t:"人生的本质到底是什么意思",k:"s24"}]},
+ {q:"你更相信以下哪句话？",o:[
+  {t:"知识就是力量",k:"s12"},
+  {t:"直觉从不出卖我",k:"s10"},
+  {t:"行动胜于雄辩",k:"s8"},
+  {t:"存在先于本质",k:"s24"}]},
+ {q:"如果你的生活是一部电影它会是什么类型？",o:[
+  {t:"喜剧——笑中带泪的那种",k:"s13"},
+  {t:"史诗战争片——宏大壮烈",k:"s8"},
+  {t:"文艺片——缓慢深沉",k:"s7"},
+  {t:"悬疑片——层层反转",k:"s10"}]},
+ {q:"当团队意见分歧严重陷入僵局时你会？",o:[
+  {t:"站出来拍板做一个决定让大家执行",k:"s14"},
+  {t:"提出一个融合各方观点的新方案",k:"s28"},
+  {t:"逐一分析各方利弊用数据说话",k:"s5"},
+  {t:"建议暂停一下大家先冷静下来",k:"s17"}]},
+ {q:"你发现自己总是在为别人牺牲时你会？",o:[
+  {t:"习惯了这就是我的使命",k:"s15"},
+  {t:"反思为什么会这样并尝试改变",k:"s5"},
+  {t:"寻找一个也能为我付出的人",k:"s2"},
+  {t:"接受这是我的选择不抱怨",k:"s4"}]},
+ {q:"看到一个明显不公平的现象你的第一反应是？",o:[
+  {t:"愤怒并立即采取行动纠正它",k:"s16"},
+  {t:"分析它的根源和历史背景",k:"s24"},
+  {t:"想办法在规则内巧妙地改变它",k:"s32"},
+  {t:"同情受害者但不确定该怎么办",k:"s17"}]},
+ {q:"你理想的工作环境是？",o:[
+  {t:"安静有序我可以专注思考",k:"s5"},
+  {t:"开放自由鼓励尝试和犯错",k:"s7"},
+  {t:"温暖和谐人际关系融洽",k:"s17"},
+  {t:"有明确目标和高效执行的文化",k:"s8"}]},
+ {q:"你更害怕以下哪种情况？",o:[
+  {t:"被困在一个无聊的一成不变的环境中",k:"s6"},
+  {t:"当众出丑或被否定",k:"s18"},
+  {t:"辜负了别人对我的期望",k:"s15"},
+  {t:"发现自己的信仰是错的",k:"s24"}]},
+ {q:"听到一首触动心灵的歌你会？",o:[
+  {t:"单曲循环听一整天",k:"s26"},
+  {t:"分析它的编曲和歌词结构",k:"s5"},
+  {t:"分享给所有我觉得会喜欢的朋友",k:"s19"},
+  {t:"闭上眼睛让情绪完全沉浸其中",k:"s7"}]},
+ {q:"如果要你从头搭建一个系统或项目你会先做什么？",o:[
+  {t:"画出完整的设计蓝图和架构图",k:"s27"},
+  {t:"先做一个最小可行版本试试",k:"s29"},
+  {t:"调研现有的类似方案找灵感",k:"s5"},
+  {t:"召集团队头脑风暴",k:"s8"}]},
+ {q:"朋友说你是一个什么样的人？",o:[
+  {t:"什么都能聊什么都愿意听的树洞",k:"s28"},
+  {t:"总能想到新点子的创意机器",k:"s29"},
+  {t:"最靠谱的那个有事第一个想到你",k:"s3"},
+  {t:"最有趣的那个有你就不冷场",k:"s13"}]},
+ {q:"对于种植花草或养育宠物这件事你的态度是？",o:[
+  {t:"很有耐心愿意每天浇水施肥观察成长",k:"s30"},
+  {t:"有兴趣但可能记不住定期照顾",k:"s6"},
+  {t:"更喜欢即买即赏的花束而非养植物",k:"s2"},
+  {t:"没时间打理这类事情",k:"s8"}]}
+ ];
+}
+
+// ========== 状态 ==========
+let qs = [];
+let ci = 0;
+let ans = [];
+const cn = ["壹","贰","叁","肆","伍","陆","柒","捌","玖","拾",
+ "拾壹","拾贰","拾叁","拾肆","拾伍","拾陆","拾柒","拾捌","拾玖","贰拾",
+ "贰壹","贰贰","贰叁","贰肆","贰伍","贰陆","贰柒","贰捌","贰玖","叁拾",
+ "参壹","参贰","参叁","参肆","参伍","参陆"];
+const pn = ["启","承","转","合","破","立","悟","迷","寻","见",
+ "问","答","得","失","醒","梦","归","离","聚","散",
+ "始","终","因","果","缘","劫","尘","光","影","虚",
+ "空","色","真","伪","生","灭"];
+
+// ========== 初始化 ==========
+function init(){
+ qs = buildQs();
+ ans = new Array(qs.length).fill(null);
+ const g=document.getElementById('sg');
+ g.innerHTML=keys.map(k=>{
+  const s=S[k];
+  return `<div class="soul-card soul-${k}"><span class="sc-emo">${s.e}</span><div class="sc-name">${s.n}</div><div class="sc-sub">${s.en}</div></div>`;
+ }).join('');
+}
+
+// ========== 开始测试 ==========
+function goTest(){
+ document.getElementById('sv').classList.add('hidden');
+ document.getElementById('tv').classList.remove('hidden');
+ showQ(0);
+}
+
+// ========== 显示题目（重做：2×2卡片网格 + 强化选中反馈）==========
+function showQ(i){
+ const q=qs[i];
+ document.getElementById('qt').textContent=`${cn[i]} · ${pn[i]}`;
+ document.getElementById('qx').textContent=q.q;
+ const ol=document.getElementById('ol');ol.innerHTML='';
+ const r=['甲','乙','丙','丁'];
+ 
+ q.o.forEach((opt,j)=>{
+  const card=document.createElement('div');
+  card.className=`opt-card${ans[i]===j?' selected':''}`;
+  
+  // 构建卡片HTML：符文标记 + 文字 + 勾选标记 + 底部发光条
+  card.innerHTML = `
+    <span class="opt-rune">${r[j]}</span>
+    <div class="opt-text">${opt.t}</div>
+    <span class="check-mark">✓</span>
+    <div class="glow-bar"></div>
+  `;
+  
+  card.onclick = () => pickO(j);
+  ol.appendChild(card);
+ });
+
+ // 进度更新
+ const pct=((i+1)/qs.length)*100;
+ document.getElementById('pf').style.width=`${pct}%`;
+ document.getElementById('sn').textContent=i+1;
+ document.getElementById('pl').textContent=`${Math.round(pct)}%`;
+
+ // 导航按钮状态
+ document.getElementById('pb').disabled=i===0;
+ const nb=document.getElementById('nb');
+ nb.textContent=i===qs.length-1?"揭晓命运 →":"继续 →";
+ nb.disabled=ans[i]===null;
+
+ // 选中提示
+ const toast=document.getElementById('st');
+ if(ans[i]!==null){toast.classList.add('show')}else{toast.classList.remove('show')}
+
+ ci=i;
+ void document.getElementById('qp').offsetWidth;
+ document.getElementById('qp').style.animation='none';
+ document.getElementById('qp').style.animation='fadeUp .5s ease';
+}
+
+function pickO(j){
+ ans[ci]=j;
+ // 更新选中状态
+ document.querySelectorAll('.opt-card').forEach((card,i)=>{
+  if(i===j){
+   card.classList.add('selected');
+  }else{
+   card.classList.remove('selected');
+  }
+ });
+ document.getElementById('nb').disabled=false;
+ 
+ // 显示选中提示
+ const toast=document.getElementById('st');
+ toast.classList.remove('show');
+ void toast.offsetWidth; // reflow
+ toast.classList.add('show');
+}
+
+function nv(){if(ci<qs.length-1)showQ(ci+1);else reveal()}
+function pv(){if(ci>0)showQ(ci-1)}
+
+// ========== 揭晓结果（扩展多维分析）==========
+function reveal(){
+ document.getElementById('tv').classList.add('hidden');
+ document.getElementById('rv').classList.remove('hidden');
+
+ // 计算分数
+ const sc={};keys.forEach(k=>sc[k]=0);
+ ans.forEach((ai,qi)=>{if(ai!==null)sc[qs[qi].o[ai].k]++});
+
+ let mk=keys[0],mx=sc[mk];keys.forEach(k=>{if(sc[k]>mx){mx=sc[k];mk=k}});
+ const sl=S[mk];
+ const tot=qs.length;
+
+ // === 基础渲染 ===
+ const rs=document.getElementById('rs');
+ rs.className='res-scroll';
+ const ri=document.getElementById('ri');
+ ri.textContent=sl.e;
+ ri.style.background=`linear-gradient(135deg,var(--c${mk.slice(1)}),var(--c${mk.slice(1)}-l))`;
+
+ document.getElementById('rl').textContent=`— ${sl.en} —`;
+ const rt=document.getElementById('rt');
+ rt.textContent=sl.n;
+ rt.style.color=`var(--c${mk.slice(1)}-l)`;
+ document.getElementById('rsub').textContent=`"${sl.q}"`;
+ document.getElementById('rq').innerHTML=`<strong style="color:var(--c${mk.slice(1)}-l)">「${sl.n}」的灵魂箴言：</strong><br>${sl.q}`;
+
+ document.getElementById('rtg').innerHTML=sl.t.map(t=>`<span class="tag-pill">${t}</span>`).join('');
+ document.getElementById('rd').innerHTML=`<strong>— 灵魂画像 —</strong>${sl.d}`;
+
+ document.getElementById('lbl').innerHTML=(Array.isArray(sl.b)?sl.b:[]).map(x=>`<li>${x}</li>`).join('');
+ document.getElementById('llc').innerHTML=(Array.isArray(sl.c)?sl.c:[]).map(x=>`<li>${x}</li>`).join('');
+ document.getElementById('lld').innerHTML=(Array.isArray(sl.dest)?sl.dest:[]).map(x=>`<li>${x}</li>`).join('');
+
+ // ====== 核心三大光谱 ======
+ const calcDim = (innerKeys, outerKeys) => {
+  let innerScore=0,outerScore=0;
+  innerKeys.forEach(k=>innerScore+=sc[k]);
+  outerKeys.forEach(k=>outerScore+=sc[k]);
+  const total=innerScore+outerScore||1;
+  return Math.round(innerScore/total*100);
+ };
+
+ const aVal = calcDim(dimA.inner, dimA.outer); // 内向↔外向
+ const bVal = calcDim(dimB.rational, dimB.emotional); // 理性↔感性
+ const cVal = calcDim(dimC.order, dimC.chaos); // 秩序↔混沌
+
+ const aLabel=aVal>=50?"内向沉淀型":"外向绽放型";
+ const bLabel=bVal>=50?"理性主导型":"感性驱动型";
+ const cLabel=cVal>=50?"秩序维护者":"混沌拥抱者";
+
+ document.getElementById('coreDims').innerHTML = `
+  <div class="dim-card dim-a"><div class="dim-label">内 / 外 向</div>
+   <div class="dim-value">${aVal}%</div><div class="dim-desc">${aLabel}</div></div>
+  <div class="dim-card dim-b"><div class="dim-label">理 / 性</div>
+   <div class="dim-value">${bVal}%</div><div class="dim-desc">${bLabel}</div></div>
+  <div class="dim-card dim-c"><div class="dim-label">秩 / 混</div>
+   <div class="dim-value">${cVal}%</div><div class="dim-desc">${cLabel}</div></div>`;
+
+ // ====== TOP 3 排名 ======
+ const ranked=keys.map(k=>({k,s:sc[k]})).sort((a,b)=>b.s-a.s).slice(0,3);
+ document.getElementById('topRanks').innerHTML=ranked.map((item,idx)=>{
+  const sk=S[item.k];
+  const pct=Math.round(item.s/tot*100);
+  return `<div class="rank-item">
+   <div class="rank-num">${idx+1}</div>
+   <div class="rank-emoji">${sk.e}</div>
+   <div class="rank-info"><div class="rank-name">${sk.n}</div><div class="rank-en">${sk.en}</div></div>
+   <div class="rank-pct" style="color:var(--c${item.k.slice(1)}-l)">${pct}%</div>
+  </div>`;
+ }).join('');
+
+ // ====== 全部36型分数条 ======
+ document.getElementById('specBars').innerHTML='<h3 style="color:var(--gold);font-size:.88rem;margin-bottom:14px;letter-spacing:.05em">完整三十六象限分布</h3>'
+  +keys.map(k=>{
+   const sk=S[k];
+   const p=Math.round((sc[k]/tot)*100);
+   return `<div class="spec-row"><div class="spec-head"><span class="spec-n">${sk.e} ${sk.n}</span><span class="spec-v" style="color:var(--c${k.slice(1)}-l)">${p}%</span></div>
+   <div class="spec-track"><div class="spec-fill" data-p="${p}" style="background:linear-gradient(90deg,var(--c${k}),var(--c${k.slice(1)}-l));width:0%"></div></div></div>`;
+ }).join('');
+
+ // ====== 灵魂相性 ======
+ const compats=(compatMap[mk]||[]).slice(0,4);
+ document.getElementById('compGrid').innerHTML=compats.map((ck,idx)=>{
+  const cs=S[ck];
+  return `<div class="comp-card"><span class="comp-emo">${cs.e}</span><span class="comp-name">${cs.n}</span><span class="comp-rel">${compatLabels[idx]||'同行'}</span></div>`;
+ }).join('');
+
+ // 动画触发
+ setTimeout(()=>{
+  document.querySelectorAll('.spec-fill').forEach(b=>{b.style.width=b.dataset.p+'%'});
+ },350);
+
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ========== 分享 ==========
+function cpRes(){
+ const t=document.getElementById('rt').textContent,s=document.getElementById('rsub').textContent,
+ txt=`【三十六天罡人格测验】我是「${t}」${s}\n\n✨ 测测你的灵魂原型：`;
+ navigator.clipboard.writeText(txt).then(()=>alert('📜 命运卷轴已复制！')).catch(()=>prompt('复制：',txt));
+}
+function shWe(){cpRes();alert('📜 已复制！快去微信粘贴~')}
+function reDo(){
+ ci=0;qs=buildQs();ans=new Array(qs.length).fill(null);
+ document.getElementById('rv').classList.add('hidden');
+ document.getElementById('tv').classList.add('hidden');
+ document.getElementById('sv').classList.remove('hidden');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+init();
+</script>
+</body>
+</html>
